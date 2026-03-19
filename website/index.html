@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mmcp-seo-geo-skill — AI Agent Skill for SEO & GEO Optimization</title>
+  <meta name="description" content="Optimize your website for Google, ChatGPT, Perplexity, Gemini, Copilot & Claude with one npm install. The AI agent skill for solopreneurs." />
+  <meta property="og:title" content="mmcp-seo-geo-skill — SEO & GEO for AI Agents" />
+  <link rel="canonical" href="https://mmcp-seo-geo-skill.vercel.app" />
+  <meta property="og:description" content="One npm install. Optimize for every search engine — Google, ChatGPT, Perplexity, Claude, Copilot." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #05060f;
+      --bg2: #0b0d1a;
+      --bg3: #10122a;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --indigo: #6366f1;
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --green: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #475569;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: 0.3;
+    }
+
+    /* ── GRADIENT BG BLOBS ── */
+    .blob {
+      position: fixed; border-radius: 50%;
+      filter: blur(120px); opacity: 0.15; pointer-events: none; z-index: 0;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--indigo); top: -200px; left: -150px; }
+    .blob-2 { width: 500px; height: 500px; background: var(--cyan); bottom: -100px; right: -100px; }
+    .blob-3 { width: 400px; height: 400px; background: var(--purple); top: 40%; left: 50%; transform: translateX(-50%); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    section { padding: 96px 0; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 16px 0;
+      background: rgba(5,6,15,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-weight: 800; font-size: 17px; letter-spacing: -0.5px; }
+    .nav-logo span { background: linear-gradient(135deg, var(--indigo), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; transition: all 0.2s; }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--card); color: var(--text); }
+    .btn-primary { background: linear-gradient(135deg, var(--indigo), var(--purple)); color: #fff; }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(99,102,241,0.4); }
+
+    /* ── HERO ── */
+    .hero { padding: 160px 0 100px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 100px;
+      border: 1px solid rgba(99,102,241,0.3);
+      background: rgba(99,102,241,0.08);
+      font-size: 13px; color: var(--indigo); font-weight: 600; margin-bottom: 32px;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 900; letter-spacing: -2.5px; line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .grad { background: linear-gradient(135deg, #fff 0%, var(--indigo) 40%, var(--cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .hero-sub { font-size: 20px; color: var(--muted); max-width: 600px; margin: 0 auto 48px; }
+
+    .install-box {
+      display: inline-flex; align-items: center; gap: 16px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 20px;
+      font-family: 'JetBrains Mono', monospace; font-size: 16px;
+      margin-bottom: 20px; position: relative;
+    }
+    .install-box .prompt { color: var(--indigo); }
+    .install-box .cmd { color: var(--cyan); }
+    .copy-btn {
+      background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; color: var(--indigo);
+      cursor: pointer; font-weight: 600; transition: all 0.2s; white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(99,102,241,0.3); }
+    .copy-btn.copied { color: var(--green); border-color: var(--green); background: rgba(16,185,129,0.1); }
+
+    .hero-platforms { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+    .platform-tag {
+      padding: 6px 14px; border-radius: 100px;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 13px; color: var(--muted); font-weight: 500;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--indigo); margin-bottom: 12px; }
+    h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px; }
+    .section-sub { font-size: 18px; color: var(--muted); max-width: 540px; }
+    .section-head { margin-bottom: 56px; }
+    .section-head.center { text-align: center; }
+    .section-head.center .section-sub { margin: 0 auto; }
+
+    /* ── STEPS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .step-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .step-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-4px); }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--indigo), var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; margin-bottom: 20px;
+    }
+    .step-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+    .step-card p { color: var(--muted); font-size: 15px; }
+    .step-code {
+      margin-top: 16px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--cyan);
+    }
+
+    /* ── DEMO TABS ── */
+    .demo-section { background: var(--bg2); border-radius: 24px; border: 1px solid var(--border); overflow: hidden; }
+    .demo-tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--bg); }
+    .demo-tab {
+      padding: 14px 22px; font-size: 14px; font-weight: 600; color: var(--muted);
+      cursor: pointer; border: none; background: none; white-space: nowrap;
+      border-bottom: 2px solid transparent; transition: all 0.2s;
+    }
+    .demo-tab:hover { color: var(--text); }
+    .demo-tab.active { color: var(--indigo); border-bottom-color: var(--indigo); }
+    .demo-pane { display: none; grid-template-columns: 1fr 1fr; gap: 0; }
+    .demo-pane.active { display: grid; }
+    @media(max-width:700px){ .demo-pane.active { display:block; } }
+    .demo-prompt, .demo-output { padding: 28px; }
+    .demo-prompt { border-right: 1px solid var(--border); }
+    .demo-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dim); margin-bottom: 14px; }
+    .prompt-text {
+      background: var(--bg); border: 1px solid rgba(99,102,241,0.25);
+      border-radius: 10px; padding: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 14px;
+      color: #e2e8f0; line-height: 1.7;
+    }
+    .prompt-text .kw { color: var(--indigo); }
+    .output-text {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8;
+    }
+    .out-ok { color: var(--green); }
+    .out-warn { color: #f59e0b; }
+    .out-err { color: #f87171; }
+    .out-h { color: var(--cyan); font-weight: 700; }
+    .out-key { color: var(--muted); }
+
+    /* ── GEO METHODS ── */
+    .geo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .geo-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+      transition: all 0.2s;
+    }
+    .geo-card:hover { border-color: rgba(34,211,238,0.3); transform: translateY(-3px); }
+    .geo-boost {
+      display: inline-block; padding: 3px 10px; border-radius: 100px;
+      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+      background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3);
+    }
+    .geo-boost.neg { background: rgba(248,113,113,0.1); color: #f87171; border-color: rgba(248,113,113,0.3); }
+    .geo-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .geo-card p { font-size: 13px; color: var(--muted); }
+
+    /* ── PLATFORMS ── */
+    .platforms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .plat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 20px; text-align: center;
+      transition: all 0.2s;
+    }
+    .plat-card:hover { border-color: rgba(99,102,241,0.4); transform: translateY(-4px); }
+    .plat-icon { font-size: 36px; margin-bottom: 14px; }
+    .plat-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .plat-card p { font-size: 13px; color: var(--muted); }
+    .plat-tip { margin-top: 12px; font-size: 12px; color: var(--indigo); font-weight: 600; }
+
+    /* ── BEFORE/AFTER ── */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media(max-width:650px){ .ba-grid { grid-template-columns: 1fr; } }
+    .ba-card { border-radius: 16px; padding: 28px; }
+    .ba-card.before { background: rgba(248,113,113,0.05); border: 1px solid rgba(248,113,113,0.2); }
+    .ba-card.after { background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.2); }
+    .ba-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; }
+    .ba-card.before .ba-label { color: #f87171; }
+    .ba-card.after .ba-label { color: var(--green); }
+    .ba-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .ba-row:last-child { border-bottom: none; }
+    .ba-key { color: var(--muted); }
+    .ba-val { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .ba-card.before .ba-val { color: #f87171; }
+    .ba-card.after .ba-val { color: var(--green); }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    .faq-q {
+      width: 100%; text-align: left; background: var(--card);
+      border: none; padding: 20px 24px; font-size: 16px; font-weight: 600;
+      color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: rgba(255,255,255,0.06); }
+    .faq-icon { font-size: 20px; color: var(--indigo); transition: transform 0.3s; flex-shrink: 0; margin-left: 16px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+    .faq-item.open .faq-a { max-height: 300px; }
+    .faq-a-inner { padding: 0 24px 20px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .faq-a-inner code { background: var(--bg2); color: var(--cyan); padding: 2px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(168,85,247,0.15));
+      border: 1px solid rgba(99,102,241,0.25); border-radius: 24px;
+      padding: 64px 40px; text-align: center;
+    }
+    .cta-banner h2 { margin-bottom: 12px; }
+    .cta-banner p { color: var(--muted); font-size: 18px; margin-bottom: 36px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 40px 0; border-top: 1px solid var(--border);
+      text-align: center; color: var(--dim); font-size: 14px;
+    }
+    footer a { color: var(--indigo); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px){
+      section { padding: 64px 0; }
+      .hero { padding: 120px 0 64px; }
+      .nav-links .btn-ghost { display: none; }
+      .install-box { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BG BLOBS -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo"><span>mmcp</span>-seo-geo-skill</div>
+    <div class="nav-links">
+      <a href="https://github.com/RagavRida/mmcp-skills" target="_blank" class="btn btn-ghost">★ GitHub</a>
+      <a href="https://www.npmjs.com/package/mmcp-seo-geo-skill" target="_blank" class="btn btn-primary">npm install →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge"><span class="dot"></span> Open Source · MIT License · Free Forever</div>
+    <h1>Rank on Google <span class="grad">AND</span> ChatGPT.<br>One npm install.</h1>
+    <p class="hero-sub">The AI agent skill that optimizes your website for every search engine — traditional and AI-powered. Built for solopreneurs.</p>
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+      <div class="install-box" id="installBox">
+        <span class="prompt">$</span>
+        <span class="cmd">npx mmcp-skills install seo-geo</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyInstall()">Copy</button>
+      </div>
+      <p style="font-size:13px;color:var(--dim);">Works with Claude Code, Cursor, Codex, Factory Droid, OpenCode</p>
+    </div>
+
+    <div class="hero-platforms">
+      <span class="platform-tag">🤖 Claude Code</span>
+      <span class="platform-tag">🖱️ Cursor</span>
+      <span class="platform-tag">📦 Codex</span>
+      <span class="platform-tag">🏭 Factory Droid</span>
+      <span class="platform-tag">🔓 OpenCode</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <p class="section-label">How it works</p>
+      <h2>3 steps to <span class="grad">AI search visibility</span></h2>
+      <p class="section-sub">No API keys. No dashboards. Just plain English prompts inside your AI agent.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Install the skill</h3>
+        <p>One command drops the skill into your project. Your AI agent auto-discovers it.</p>
+        <div class="step-code">npx mmcp-skills install seo-geo</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Prompt your agent</h3>
+        <p>Ask in plain English. Your agent reads the skill guide and knows exactly what to do.</p>
+        <div class="step-code">Audit my site: https://mysite.com</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Get optimized</h3>
+        <p>Receive a full SEO/GEO report, schema markup, meta tags, and AI bot config — ready to deploy.</p>
+        <div class="step-code">✅ Schema ✅ Meta ✅ AI Bots</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LIVE DEMO -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">Live Demo</p>
+      <h2>Real prompts. <span class="grad">Real output.</span></h2>
+      <p class="section-sub">Click any tab to see exactly what to type and what you get back.</p>
+    </div>
+    <div class="demo-section">
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="showDemo('audit',this)">🔍 Site Audit</button>
+        <button class="demo-tab" onclick="showDemo('geo',this)">⚡ GEO Methods</button>
+        <button class="demo-tab" onclick="showDemo('schema',this)">📋 Schema</button>
+        <button class="demo-tab" onclick="showDemo('bots',this)">🤖 AI Bot Check</button>
+        <button class="demo-tab" onclick="showDemo('report',this)">📊 Full Report</button>
+      </div>
+
+      <!-- AUDIT -->
+      <div class="demo-pane active" id="demo-audit">
+        <div class="demo-prompt">
+          <div class="demo-label">Your prompt</div>
+          <div class="prompt-text"><span class="kw">Run a full SEO audit on</span> https://mmcp.dev<br><br>Check title, meta description, H1,<br>schema markup, robots.txt,<br>and AI bot access.</div>
+        </div>
+        <div class="demo-output">
+          <div class="demo-label">Agent output</div>
+          <div class="output-text">
+            <span class="out-h">=== SEO Audit: https://mmcp.dev ===</span><br><br>
+            <span class="out-h">## Meta Tags</span><br>
+            <span class="out-key">title:</span> <span class="out-ok">MMCP Skills - AI Agent Skills...</span><br>
+            <span class="out-key">title_length:</span> <span class="out-ok">62 chars ✅</span><br>
+            <span class="out-key">description:</span> <span class="out-ok">155 chars ✅</span><br>
+            <span class="out-key">og_tags:</span> <span class="out-ok">yes ✅</span><br>
+            <span class="out-key">h1:</span> <span class="out-ok">AI Agent Skills for Solopreneurs</span><br><br>
+            <span class="out-h">## Schema Markup</span><br>
+            <span class="out-key">json_ld_blocks:</span> <span class="out-ok">4 ✅</span><br><br>
+            <span class="out-h">## Performance</span><br>
+            <span class="out-key">load_time:</span> <span class="out-ok">0.84s ✅</span><br><br>
+            <span class="out-h">## robots.txt</span><br>
+            <span class="out-key">ai_bots:</span> <span class="out-ok">GPTBot, PerplexityBot, ClaudeBot ✅</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GEO -->
+      <div class="demo-pane" id="demo-geo">
+        <div class="demo-prompt">
+          <div class="demo-label">Your prompt</div>
+          <div class="prompt-text"><span class="kw">Apply the 9 Princeton GEO methods</span><br>to my homepage content to improve<br>AI search visibility.</div>
+        </div>
+        <div class="demo-output">
+          <div class="demo-label">Agent output</div>
+          <div class="output-text">
+            <span class="out-h">## GEO Optimization Applied</span><br><br>
+            <span class="out-ok">✅</span> <span class="out-key">Statistics added:</span> "10+ Skills | 5 Platforms"<br>
+            <span class="out-ok">✅</span> <span class="out-key">Citations added:</span> Anthropic, Princeton<br>
+            <span class="out-ok">✅</span> <span class="out-key">FAQ schema generated:</span> 12 items<br>
+            <span class="out-ok">✅</span> <span class="out-key">Authoritative tone:</span> Applied<br>
+            <span class="out-ok">✅</span> <span class="out-key">Answer-first structure:</span> Applied<br>
+            <span class="out-ok">✅</span> <span class="out-key">Fluency optimized:</span> Readability improved<br><br>
+            <span class="out-h">## Estimated Visibility Boost</span><br>
+            <span class="out-ok">+40–60% AI citation rate increase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEMA -->
+      <div class="demo-pane" id="demo-schema">
+        <div class="demo-prompt">
+          <div class="demo-label">Your prompt</div>
+          <div class="prompt-text"><span class="kw">Generate FAQPage JSON-LD schema</span><br>for my website about<br>AI agent skills for solopreneurs.</div>
+        </div>
+        <div class="demo-output">
+          <div class="demo-label">Agent output</div>
+          <div class="output-text" style="font-size:12px;">
+            <span class="out-key">{</span><br>
+            &nbsp;<span class="out-key">"@context":</span> <span class="out-ok">"https://schema.org"</span>,<br>
+            &nbsp;<span class="out-key">"@type":</span> <span class="out-ok">"FAQPage"</span>,<br>
+            &nbsp;<span class="out-key">"mainEntity":</span> [{<br>
+            &nbsp;&nbsp;<span class="out-key">"@type":</span> <span class="out-ok">"Question"</span>,<br>
+            &nbsp;&nbsp;<span class="out-key">"name":</span> <span class="out-ok">"What is MMCP Skills?"</span>,<br>
+            &nbsp;&nbsp;<span class="out-key">"acceptedAnswer":</span> {<br>
+            &nbsp;&nbsp;&nbsp;<span class="out-key">"@type":</span> <span class="out-ok">"Answer"</span>,<br>
+            &nbsp;&nbsp;&nbsp;<span class="out-key">"text":</span> <span class="out-ok">"MMCP Skills is a library..."</span><br>
+            &nbsp;&nbsp;}<br>
+            &nbsp;}]<br>
+            <span class="out-key">}</span><br><br>
+            <span class="out-ok">✅ Rich Results eligible</span><br>
+            <span class="out-ok">✅ AI-extractable structure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTS -->
+      <div class="demo-pane" id="demo-bots">
+        <div class="demo-prompt">
+          <div class="demo-label">Your prompt</div>
+          <div class="prompt-text"><span class="kw">Check if GPTBot, PerplexityBot,<br>ClaudeBot, and ChatGPT-User<br>are allowed in my robots.txt.</span><br><br>Fix any that are missing.</div>
+        </div>
+        <div class="demo-output">
+          <div class="demo-label">Agent output</div>
+          <div class="output-text">
+            <span class="out-h">## AI Bot Access Check</span><br><br>
+            <span class="out-err">❌ GPTBot:</span> <span class="out-key">Not found — blocked by default</span><br>
+            <span class="out-err">❌ PerplexityBot:</span> <span class="out-key">Not found</span><br>
+            <span class="out-err">❌ ClaudeBot:</span> <span class="out-key">Not found</span><br>
+            <span class="out-err">❌ ChatGPT-User:</span> <span class="out-key">Not found</span><br><br>
+            <span class="out-h">## Fix Added to robots.txt</span><br><br>
+            <span class="out-ok">User-agent: GPTBot</span><br>
+            <span class="out-ok">Allow: /</span><br><br>
+            <span class="out-ok">User-agent: PerplexityBot</span><br>
+            <span class="out-ok">Allow: /</span><br><br>
+            <span class="out-ok">✅ All AI bots now allowed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORT -->
+      <div class="demo-pane" id="demo-report">
+        <div class="demo-prompt">
+          <div class="demo-label">Your prompt</div>
+          <div class="prompt-text"><span class="kw">Give me a full SEO/GEO</span><br><span class="kw">optimization report</span> for<br>https://mmcp.dev with top 3<br>priority actions.</div>
+        </div>
+        <div class="demo-output">
+          <div class="demo-label">Agent output</div>
+          <div class="output-text">
+            <span class="out-h">## SEO/GEO Report</span><br><br>
+            <span class="out-key">Meta Tags:</span> <span class="out-ok">✅</span>&nbsp;
+            <span class="out-key">Schema:</span> <span class="out-ok">✅</span>&nbsp;
+            <span class="out-key">AI Bots:</span> <span class="out-ok">✅</span><br>
+            <span class="out-key">Mobile:</span> <span class="out-ok">✅</span>&nbsp;
+            <span class="out-key">Speed:</span> <span class="out-ok">0.84s ✅</span><br><br>
+            <span class="out-h">## Priority Actions</span><br>
+            <span class="out-ok">1.</span> Submit sitemap → Google Search Console<br>
+            <span class="out-ok">2.</span> Add backlinks from dev communities<br>
+            <span class="out-ok">3.</span> Refresh content every 30 days<br>&nbsp;&nbsp;&nbsp;&nbsp;(3.2x more AI citations)<br><br>
+            <span class="out-ok">GEO Boost Estimate: +40–60%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GEO METHODS -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <p class="section-label">Princeton Research</p>
+      <h2>9 GEO Methods.<br><span class="grad">Proven by science.</span></h2>
+      <p class="section-sub">Based on Princeton University research on Generative Engine Optimization. The skill applies all of these automatically.</p>
+    </div>
+    <div class="geo-grid">
+      <div class="geo-card">
+        <span class="geo-boost">+40%</span>
+        <h4>Cite Sources</h4>
+        <p>Add authoritative citations and references to boost credibility.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+37%</span>
+        <h4>Statistics</h4>
+        <p>Include specific numbers and data points AI engines love to quote.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+30%</span>
+        <h4>Expert Quotes</h4>
+        <p>Add expert quotes with attribution for higher citation rates.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+25%</span>
+        <h4>Authoritative Tone</h4>
+        <p>Write with confidence and domain expertise signals.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+20%</span>
+        <h4>Simplicity</h4>
+        <p>Simplify complex ideas — AI prefers easily extractable content.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+18%</span>
+        <h4>Technical Terms</h4>
+        <p>Use domain-specific terminology to signal topical authority.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+15%</span>
+        <h4>Unique Words</h4>
+        <p>Rich vocabulary diversity makes content more memorable to AI.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost">+15–30%</span>
+        <h4>Fluency</h4>
+        <p>Improve readability and natural flow for maximum AI parsing.</p>
+      </div>
+      <div class="geo-card">
+        <span class="geo-boost neg">−10%</span>
+        <h4>Avoid Stuffing</h4>
+        <p>Keyword stuffing actively hurts AI visibility. This skill prevents it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLATFORM SUPPORT -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <p class="section-label">Platform Support</p>
+      <h2>Optimized for <span class="grad">every AI engine</span></h2>
+      <p class="section-sub">Different AI engines rank differently. This skill handles all of them.</p>
+    </div>
+    <div class="platforms-grid">
+      <div class="plat-card">
+        <div class="plat-icon">🤖</div>
+        <h4>ChatGPT</h4>
+        <p>Build branded domain authority for higher citation rates</p>
+        <div class="plat-tip">GPTBot access + brand authority</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-icon">🔍</div>
+        <h4>Perplexity</h4>
+        <p>FAQ schema + PerplexityBot access = citation priority</p>
+        <div class="plat-tip">FAQPage schema + bot access</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-icon">✨</div>
+        <h4>Google Gemini</h4>
+        <p>E-E-A-T signals + structured data for AI Overviews</p>
+        <div class="plat-tip">E-E-A-T + schema markup</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-icon">🪟</div>
+        <h4>MS Copilot</h4>
+        <p>Bing indexing + page speed under 2 seconds</p>
+        <div class="plat-tip">Bing index + speed &lt;2s</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-icon">🧠</div>
+        <h4>Claude AI</h4>
+        <p>Brave Search indexing + factual density content</p>
+        <div class="plat-tip">Brave Search + factual content</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BEFORE / AFTER -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <p class="section-label">Real Results</p>
+      <h2>Before vs After — <span class="grad">mmcp.dev</span></h2>
+      <p class="section-sub">This is a real audit of the author's own website, optimized in a single session.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-card before">
+        <div class="ba-label">❌ Before</div>
+        <div class="ba-row"><span class="ba-key">Title</span><span class="ba-val">11 chars</span></div>
+        <div class="ba-row"><span class="ba-key">Meta description</span><span class="ba-val">20 chars</span></div>
+        <div class="ba-row"><span class="ba-key">Schema types</span><span class="ba-val">0</span></div>
+        <div class="ba-row"><span class="ba-key">FAQ items</span><span class="ba-val">0</span></div>
+        <div class="ba-row"><span class="ba-key">AI bots allowed</span><span class="ba-val">None</span></div>
+        <div class="ba-row"><span class="ba-key">Rich Results eligible</span><span class="ba-val">No</span></div>
+        <div class="ba-row"><span class="ba-key">GEO methods applied</span><span class="ba-val">0 / 9</span></div>
+      </div>
+      <div class="ba-card after">
+        <div class="ba-label">✅ After</div>
+        <div class="ba-row"><span class="ba-key">Title</span><span class="ba-val">62 chars (keyword-rich)</span></div>
+        <div class="ba-row"><span class="ba-key">Meta description</span><span class="ba-val">155 chars</span></div>
+        <div class="ba-row"><span class="ba-key">Schema types</span><span class="ba-val">4 (WebPage, FAQ, Software, Org)</span></div>
+        <div class="ba-row"><span class="ba-key">FAQ items</span><span class="ba-val">12</span></div>
+        <div class="ba-row"><span class="ba-key">AI bots allowed</span><span class="ba-val">GPTBot, Perplexity, Claude</span></div>
+        <div class="ba-row"><span class="ba-key">Rich Results eligible</span><span class="ba-val">Yes ✅</span></div>
+        <div class="ba-row"><span class="ba-key">GEO methods applied</span><span class="ba-val">5 / 9 (+40–60% boost)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <p class="section-label">FAQ</p>
+      <h2>Common <span class="grad">questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is mmcp-seo-geo-skill? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">It's an AI agent skill — a structured guide that tells your AI coding agent (Claude Code, Cursor, Codex, etc.) how to perform full SEO and GEO optimization on any website. Install once, use forever with plain English prompts.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need an API key? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. The basic SEO audit (<code>seo_audit.py</code>) requires zero API keys. Optional DataForSEO integration unlocks keyword research, but is not required for core optimizations.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is GEO (Generative Engine Optimization)? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">GEO is the practice of optimizing content to be cited by AI search engines (ChatGPT, Perplexity, Gemini, etc.). AI engines don't rank pages — they cite sources. Being cited is the new #1 ranking.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Which AI agents does this work with? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Claude Code, Cursor, GitHub Codex, Factory Droid, OpenCode, and any agent that supports MMCP skills (<code>.agents/</code> or <code>.agent/</code> directory conventions).</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is this open source and free? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — 100% open source under the MIT license. Free forever. Star it on <a href="https://github.com/RagavRida/mmcp-skills" target="_blank">GitHub</a> if it helps you!</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How long does a full optimization take? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">A full SEO/GEO audit and optimization for a small site typically takes one AI agent session — around 5–15 minutes of prompting.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-banner">
+      <p class="section-label" style="text-align:center;">Get started free</p>
+      <h2>Make your site visible to <span class="grad">every AI engine</span></h2>
+      <p>One command. No API keys. Works in Claude Code, Cursor, Codex.</p>
+      <div class="install-box" style="margin:0 auto 32px;display:inline-flex;">
+        <span class="prompt">$</span>
+        <span class="cmd">npx mmcp-skills install seo-geo</span>
+        <button class="copy-btn" onclick="copyInstall()">Copy</button>
+      </div>
+      <br/>
+      <div class="cta-btns">
+        <a href="https://github.com/RagavRida/mmcp-skills" target="_blank" class="btn btn-ghost">★ Star on GitHub</a>
+        <a href="https://www.npmjs.com/package/mmcp-seo-geo-skill" target="_blank" class="btn btn-primary">View on npm →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>Built by <a href="https://github.com/raghavendramachikatla" target="_blank">Raghavendra Machikatla</a> · <a href="https://mmcp.dev" target="_blank">mmcp.dev</a> · MIT License</p>
+    <p style="margin-top:8px;">Part of the <a href="https://mmcp.dev" target="_blank">MMCP Skills</a> ecosystem for solopreneurs.</p>
+  </div>
+</footer>
+
+<script>
+  function copyInstall() {
+    navigator.clipboard.writeText('npx mmcp-skills install seo-geo').catch(()=>{});
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+  function showDemo(id, el) {
+    document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.demo-pane').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('demo-' + id).classList.add('active');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>

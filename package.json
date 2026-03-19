@@ -1,0 +1,33 @@
+{
+  "name": "mmcp-seo-geo-skill",
+  "version": "1.0.0",
+  "description": "SEO & GEO (Generative Engine Optimization) skill for AI agents. Optimize for Google, Bing, ChatGPT, Perplexity, Gemini, Copilot, and Claude.",
+  "author": "Raghavendra Machikatla",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "geo",
+    "generative-engine-optimization",
+    "ai-agent-skills",
+    "claude-code",
+    "cursor",
+    "solopreneur",
+    "schema-markup",
+    "json-ld",
+    "mmcp"
+  ],
+  "homepage": "https://mmcp-seo-geo-skill.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RagavRida/mmcp-skills.git"
+  },
+  "files": [
+    ".agents/",
+    ".agent/",
+    "skills-lock.json",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
